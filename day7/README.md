@@ -1,9 +1,11 @@
 🚀 Hyperparameter Tuning & Model Optimization
+
 To maximize the performance of our Random Forest classifier on the NSL-KDD dataset, we implemented automated hyperparameter tuning using Randomized Search Cross-Validation (RandomizedSearchCV).
 
 Using a randomized search allows us to efficiently navigate a vast combinatorial space of hyperparameters without the massive computational overhead of an exhaustive Grid Search.
 
-  ⚙️ Optimization Pipeline Setup
+⚙️ Optimization Pipeline Setup
+
 The search strategy balances exploration, validation reliability, and computational efficiency using the following configuration:
 
 Baseline Estimator: RandomForestClassifier(random_state=42)
@@ -16,7 +18,9 @@ Parallel Processing (n_jobs=-1): Leverages all available CPU cores to run the cr
 
 Reproducibility: A fixed random_state=42 ensures that the random sampling yields the exact same combinations across different runs.
 
-  💾 Execution and Model PersistenceSearch Phase: The rf_random.fit(X_train, y_train) routine executes a total of 30 model fits (10 iterations $\times$ 3 folds).Evaluation: The framework automatically Tracks the combination that yields the highest mean cross-validated score.Serialization: Once the optimal parameters are isolated, the fully trained, top-performing estimator is serialized and exported as a reusable file:
+💾 Execution and Model PersistenceSearch Phase:
+
+The rf_random.fit(X_train, y_train) routine executes a total of 30 model fits (10 iterations $\times$ 3 folds).Evaluation: The framework automatically Tracks the combination that yields the highest mean cross-validated score.Serialization: Once the optimal parameters are isolated, the fully trained, top-performing estimator is serialized and exported as a reusable file:
 tuned_rf_model.pkl
   🛠️ How to Load the Optimized Model
 You can instantly reload the saved optimized model in your evaluation or deployment scripts without retraining:
